@@ -87,7 +87,9 @@
       { "path": "/work/spellcastersdb/", "kind": "project", "id": "spellcastersdb" },
       { "path": "/work/spellcasters-community-api/", "kind": "project", "id": "spellcasters-community-api" },
       { "path": "/work/clonebay/", "kind": "project", "id": "clonebay" },
-      { "path": "/work/aoaoaoaindex/", "kind": "project", "id": "aoaoaoaindex" }
+      { "path": "/work/aoaoaoaindex/", "kind": "project", "id": "aoaoaoaindex" },
+      { "path": "/work/spt-data-diff/", "kind": "project", "id": "spt-data-diff" },
+      { "path": "/work/spt-il2cpp-doctor/", "kind": "project", "id": "spt-il2cpp-doctor" }
     ]
   },
   "routes": [

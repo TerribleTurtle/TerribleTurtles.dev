@@ -63,6 +63,10 @@ p {
   text-wrap: pretty;
 }
 
+code {
+  overflow-wrap: anywhere;
+}
+
 ::selection {
   background-color: var(--color-accent);
   color: var(--color-bg);
