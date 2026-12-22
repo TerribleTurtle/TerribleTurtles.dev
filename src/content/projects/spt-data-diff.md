@@ -15,9 +15,9 @@ Updating a Single Player Tarkov mod between SPT versions often means hunting thr
 
 It includes:
 
-- **Mod impact checks**: scans source and config files against two SPT installs (or saved snapshots) to flag removed, broken, reparented or modified 24-hex MongoIds and config keys with `file:line` locations, English display names and before-and-after values.
+- **Mod impact checks**: scans source and config files against two SPT installs (or saved snapshots) to flag removed, broken, reparented or modified 24-hex MongoIds, symbolic SPT references and config keys with `file:line` locations, English display names and before-and-after values.
 - **Compact snapshots**: exports an SPT server database to a `.json.gz` file under 10 MB so older versions can be diffed later without keeping full installs on disk.
 - **Nine-section data diffs**: compares items, economy, configs, locations, quests, traders, hideout, globals and bots, with section and parent-category filtering.
 - **Watch profiles and CI output**: supports `mod.watch.jsonc` profiles, single-install ID validation and output in Markdown, JSON, SARIF 2.1.0 and GitHub Actions annotations.
 
-It runs completely offline on the .NET 10 base class library with no third-party runtime packages. It focuses on SPT 3.11 through 4.1 server data (with experimental Bleeding Edge support) and checks source and config files rather than compiled DLLs or C# API signatures.
+It runs completely offline on the .NET 10 base class library with no third-party runtime packages. It covers SPT 3.11 through 5.0 server data and checks source and config files rather than compiled DLLs or C# API signatures.
