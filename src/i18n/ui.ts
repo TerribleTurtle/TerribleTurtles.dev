@@ -19,6 +19,7 @@ const en = {
   'footer.copyright': '© {year} TerribleTurtles',
   'footer.codeLicense': 'Code MIT',
   'footer.writingLicense': 'Writing CC BY-NC 4.0',
+  'footer.aiNote': 'AI writes the code; I handle the design, testing, and maintenance.',
   'status.live': 'Live',
   'status.experimental': 'Experimental',
   'status.archived': 'Archived',
@@ -49,7 +50,7 @@ const en = {
 export type UiKey = keyof typeof en;
 
 export const UI_SOURCE_HASH = {
-  es: 'bed2267ec6011ac87c03a48e47617bc592811b34c26532f46bc013d03e3eb5fb',
+  es: '9ae41e87c54324086196aa8dc40c3ffe77d643f575c07efcdaed126610da8c45',
 } as const;
 
 const es: Record<UiKey, string> = {
@@ -66,6 +67,7 @@ const es: Record<UiKey, string> = {
   'footer.copyright': '© {year} TerribleTurtles',
   'footer.codeLicense': 'Código MIT',
   'footer.writingLicense': 'Textos CC BY-NC 4.0',
+  'footer.aiNote': 'La IA escribe el código; yo me encargo del diseño, las pruebas y el mantenimiento.',
   'status.live': 'Activo',
   'status.experimental': 'Experimental',
   'status.archived': 'Archivado',
