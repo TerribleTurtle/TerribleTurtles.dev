@@ -130,7 +130,71 @@
   },
   "audit": {
     "failOnSeverities": ["high", "critical"],
-    "allowlist": []
+    "allowlist": [
+      {
+        "id": "GHSA-42h4-gpjh-8xhf",
+        "package": "domutils",
+        "scope": "dev",
+        "reason": "domutils<=4.0.2 removeSubsets() DoS with no patched release; reached only at build/lint time via astro->svgo->css-select and stylelint->postcss-html->htmlparser2 on our own repo files. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-qx47-vpjg-465w",
+        "package": "domutils",
+        "scope": "dev",
+        "reason": "domutils<=4.0.2 find()/findAll() quadratic-time DoS with no patched release; build/lint-time only via astro->svgo and stylelint->postcss-html. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-f3vc-4w2g-4762",
+        "package": "domutils",
+        "scope": "dev",
+        "reason": "domutils<=4.0.2 text-extraction stack-overflow DoS with no patched release; build/lint-time only via astro->svgo and stylelint->postcss-html. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-5pwf-qwq7-cwxj",
+        "package": "domutils",
+        "scope": "dev",
+        "reason": "domutils<=4.0.2 findOne()/existsOne()/getElementById() stack-overflow DoS with no patched release; build/lint-time only via astro->svgo and stylelint->postcss-html. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-pvqx-4ghw-x6gp",
+        "package": "domutils",
+        "scope": "dev",
+        "reason": "domutils<=4.0.2 node-comparison quadratic-time DoS with no patched release; build/lint-time only via astro->svgo and stylelint->postcss-html. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-67qx-9g9r-35qr",
+        "package": "domutils",
+        "scope": "dev",
+        "reason": "domutils<=4.0.2 getFeed() resource-amplification DoS with no patched release; build/lint-time only via astro->svgo and stylelint->postcss-html. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-4x64-245j-54h4",
+        "package": "css-what",
+        "scope": "dev",
+        "reason": "Moderate css-what<=8.0.0 advisory surfaced under high-severity css-select via astro->svgo (upgrading requires breaking astro downgrade); build-time only on our own repo assets. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-2xp8-p559-r942",
+        "package": "css-what",
+        "scope": "dev",
+        "reason": "Moderate css-what<=8.0.0 selector-parsing stack-overflow advisory surfaced under high-severity css-select via astro->svgo; build-time only on our own repo assets. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      },
+      {
+        "id": "GHSA-9j36-46c5-8qff",
+        "package": "css-what",
+        "scope": "dev",
+        "reason": "Moderate css-what<=8.0.0 AST-serialization stack-overflow advisory surfaced under high-severity css-select via astro->svgo; build-time only on our own repo assets. Static site ships zero runtime npm packages.",
+        "expires": "2027-03-23"
+      }
+    ]
   },
   "live": {
     "origin": "https://terribleturtles.dev",
