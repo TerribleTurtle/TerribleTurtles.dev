@@ -37,11 +37,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/sitemap": "3.7.6",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.11",
-    "astro": "^7.0.7",
+    "astro": "7.5.2",
     "eslint": "10.16.0",
     "eslint-plugin-astro": "3.2.2",
     "eslint-plugin-jsx-a11y": "6.10.2",
