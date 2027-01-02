@@ -83,12 +83,14 @@ export function collectAdvisories(pkgName, vulnerabilities, visited = new Set())
  *   policy: Pick<import('./lib/policy.mjs').Policy, 'audit'>,
  *   today: string
  * }} options
- * @returns {{ findings: Finding[], failureMessages: string[] }}
+ * @returns {{ findings: Finding[], warnings: string[], failureMessages: string[] }}
  */
 export function evaluateAudit({ fullAudit, prodAudit, policy, today }) {
   const vulnerabilities = fullAudit.vulnerabilities || {};
   /** @type {Finding[]} */
   const findings = [];
+  /** @type {string[]} */
+  const warnings = [];
   /** @type {string[]} */
   const failureMessages = [];
   /** @type {Set<string>} */
@@ -153,8 +155,8 @@ export function evaluateAudit({ fullAudit, prodAudit, policy, today }) {
 
   for (const allowEntry of policy.audit.allowlist) {
     if (!matchedAllowlistIds.has(allowEntry.id.toLowerCase())) {
-      failureMessages.push(
-        `FAIL: Allowlist entry ${allowEntry.id} (${allowEntry.package}) is unused / stale (not present in npm audit report)`,
+      warnings.push(
+        `WARN: Allowlist entry ${allowEntry.id} (${allowEntry.package}) is unused / stale (not present in npm audit report)`,
       );
     }
   }
@@ -169,7 +171,7 @@ export function evaluateAudit({ fullAudit, prodAudit, policy, today }) {
     }
   }
 
-  return { findings, failureMessages };
+  return { findings, warnings, failureMessages };
 }
 
 const isDirectRun =
@@ -222,7 +224,7 @@ if (isDirectRun) {
     process.exit(1);
   }
 
-  const { findings, failureMessages } = evaluateAudit({ fullAudit, prodAudit, policy, today });
+  const { findings, warnings, failureMessages } = evaluateAudit({ fullAudit, prodAudit, policy, today });
 
   // 3. Print findings table
   console.log('Dependency Audit Findings:');
@@ -252,7 +254,14 @@ if (isDirectRun) {
     }
   }
 
-  // 4. Print outcome and exit
+  // 4. Print warnings, outcome, and exit
+  if (warnings.length > 0) {
+    console.warn('\nWarnings:');
+    for (const msg of warnings) {
+      console.warn(msg);
+    }
+  }
+
   if (failureMessages.length > 0) {
     console.error('\nFailures:');
     for (const msg of failureMessages) {

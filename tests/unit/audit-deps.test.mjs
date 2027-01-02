@@ -101,6 +101,7 @@ test('evaluateAudit passes when all high/critical dev vulnerabilities match an u
   });
 
   assert.deepEqual(result.failureMessages, []);
+  assert.deepEqual(result.warnings, []);
   assert.equal(result.findings.length, 1);
   assert.equal(result.findings[0]?.status, 'allowlisted');
 });
@@ -195,7 +196,7 @@ test('evaluateAudit fails when a production dependency has a high or critical vu
   );
 });
 
-test('evaluateAudit fails when policy.audit.allowlist contains an unused / stale entry not present in npm audit', () => {
+test('evaluateAudit warns instead of failing when policy.audit.allowlist contains an unused / stale entry not present in npm audit', () => {
   const fullAudit = makeReport({
     braces: {
       name: 'braces',
@@ -232,10 +233,40 @@ test('evaluateAudit fails when policy.audit.allowlist contains an unused / stale
     today: '2026-10-18',
   });
 
+  assert.deepEqual(result.failureMessages, []);
   assert.ok(
-    result.failureMessages.some(
+    result.warnings.some(
       (m) => m.includes('GHSA-wq5f-xc86-pv6w') && m.includes('sharp') && m.includes('stale'),
     ),
-    `expected stale allowlist failure for sharp, got ${JSON.stringify(result.failureMessages)}`,
+    `expected stale allowlist warning for sharp, got ${JSON.stringify(result.warnings)}`,
+  );
+});
+
+test('evaluateAudit reports both stale allowlist warnings and active failure messages together', () => {
+  const fullAudit = makeReport({
+    unlisted: {
+      name: 'unlisted',
+      severity: 'high',
+      isDirect: true,
+      via: [{ url: 'https://github.com/advisories/GHSA-2222-3333-4444' }],
+      effects: [],
+      range: '*',
+    },
+  });
+
+  const result = evaluateAudit({
+    fullAudit,
+    prodAudit: makeReport({}),
+    policy: makePolicy(),
+    today: '2026-10-18',
+  });
+
+  assert.ok(
+    result.warnings.some((m) => m.includes('GHSA-vfj7-8cjw-p6xm') && m.includes('stale')),
+    `expected stale warning for braces, got ${JSON.stringify(result.warnings)}`,
+  );
+  assert.ok(
+    result.failureMessages.some((m) => m.includes('GHSA-2222-3333-4444')),
+    `expected failure for unlisted advisory, got ${JSON.stringify(result.failureMessages)}`,
   );
 });

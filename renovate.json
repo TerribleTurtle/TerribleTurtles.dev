@@ -4,14 +4,16 @@
     "config:best-practices",
     "group:allNonMajor"
   ],
+  "dependencyDashboard": false,
   "schedule": [
-    "* 0-3 1 * *"
+    "* * 1 * *"
   ],
-  "updateNotScheduled": false,
+  "prHourlyLimit": 0,
   "lockFileMaintenance": {
+    "enabled": true,
     "automerge": true,
     "schedule": [
-      "* 0-3 1 * *"
+      "* * 1 * *"
     ]
   },
   "minimumReleaseAge": "5 days",
@@ -32,7 +34,9 @@
         "major"
       ],
       "automerge": false,
-      "dependencyDashboardApproval": true
+      "assignees": [
+        "TerribleTurtle"
+      ]
     },
     {
       "matchPackageNames": [
@@ -45,6 +49,10 @@
     }
   ],
   "vulnerabilityAlerts": {
-    "enabled": true
+    "enabled": true,
+    "minimumReleaseAge": null,
+    "schedule": [
+      "* * * * *"
+    ]
   }
 }
